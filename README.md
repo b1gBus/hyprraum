@@ -8,50 +8,48 @@
 ###    ###    ###    ###        ###    ### ###    ### ###     ###  ########  ###       ###
 ```
 
-# hyprraum &nbsp; [![bluebuild build badge](https://github.com/b1gbus/mangos/actions/workflows/build.yml/badge.svg)](https://github.com/b1gbus/mangos/actions/workflows/build.yml)
-This is a highly opinionated custom build based on Hyprland on a immutable version of Fedora:
+# hyprraum &nbsp; [![bluebuild build badge](https://github.com/b1gBus/hyprraum/actions/workflows/build.yml/badge.svg)](https://github.com/b1gBus/hyprraum/actions/workflows/build.yml)
+
+Opinionated, immutable Fedora Atomic OCI desktop image built on [Universal Blue (`base-main`, Fedora 45)](https://github.com/ublue-os/main) and [BlueBuild](https://blue-build.org/), centered around **Hyprland**.
 
 <img width="1920" height="1080" alt="swappy-20260819_231729" src="https://github.com/user-attachments/assets/2cd2cdfa-75f7-4dbc-9e8e-ed9a91ce721e" />
 
+## What's Inside
 
-See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup instructions for setting up your own repository based on this template.
-
-After setup, it is recommended you update this README to describe your custom image.
+* **Base & Hygiene:** `ghcr.io/ublue-os/base-main` (Fedora 45) with `install-weak-deps: false`, Homebrew enabled (`brew-analytics: false`), and default Firefox/Nano stripped.
+* **Wayland / Hyprland Stack:** `hyprland`, `quickshell`, `waybar`, `fuzzel`, `foot`, `sddm`, `dunst`, `hyprlock`, `hypridle`, `hyprpaper`, `hyprpolkitagent`, plus `grim`/`slurp`/`swappy` screenshot workflow.
+* **CLI & Dotfiles Workflow:** `stow`, `neovim`, `tmux`, `zsh`, `starship`, `yazi`, `ripgrep`, `fd-find`, `bat`, `fzf`, `eza`.
+* **System Flatpaks (Flathub):** LibreWolf, Thunderbird, OnlyOffice, LocalSend, and Loupe.
+* **Fonts & Theme:** Nerd Fonts (`FiraCode`, `JetBrainsMono`, `NerdFontsSymbolsOnly`), Google Fonts (`Inter`, `Roboto`, `Open Sans`), and Bibata Modern Ice cursor.
 
 ## Installation
 
 > [!WARNING]  
-> [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
+> [OSTree native containers](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable) — test in a VM or keep a working pinned deployment before rebasing.
 
-To rebase an existing atomic Fedora installation to the latest build:
+To rebase an existing Fedora Atomic installation to the latest build:
 
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
-  ```
-  rpm-ostree rebase ostree-unverified-registry:ghcr.io/b1gbus/mangos:latest
-  ```
-- Reboot to complete the rebase:
-  ```
-  systemctl reboot
-  ```
-- Then rebase to the signed image, like so:
-  ```
-  rpm-ostree rebase ostree-image-signed:docker://ghcr.io/b1gbus/mangos:latest
-  ```
-- Reboot again to complete the installation
-  ```
-  systemctl reboot
-  ```
+1. Rebase to the unsigned image first to install signing keys and policies:
+   ```bash
+   rpm-ostree rebase ostree-unverified-registry:ghcr.io/b1gbus/hyprraum:latest
+   systemctl reboot
+   ```
+2. Switch to the Cosign-signed image:
+   ```bash
+   rpm-ostree rebase ostree-image-signed:docker://ghcr.io/b1gbus/hyprraum:latest
+   systemctl reboot
+   ```
 
-The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
+The `latest` tag follows the Fedora release pinned in [`recipes/recipe.yml`](recipes/recipe.yml), preventing unintended major-version jumps.
 
 ## ISO
 
-If build on Fedora Atomic, you can generate an offline ISO with the instructions available [here](https://blue-build.org/how-to/generate-iso/#_top). These ISOs cannot unfortunately be distributed on GitHub for free due to large sizes, so for public projects something else has to be used for hosting.
+Offline ISOs can be generated locally on Fedora Atomic using the [BlueBuild ISO guide](https://blue-build.org/how-to/generate-iso/#_top).
 
 ## Verification
 
-These images are signed with [Sigstore](https://www.sigstore.dev/)'s [cosign](https://github.com/sigstore/cosign). You can verify the signature by downloading the `cosign.pub` file from this repo and running the following command:
+Images are signed with [Sigstore](https://www.sigstore.dev/) [cosign](https://github.com/sigstore/cosign). Verify using [`cosign.pub`](cosign.pub):
 
 ```bash
-cosign verify --key cosign.pub ghcr.io/b1gbus/mangos
+cosign verify --key cosign.pub ghcr.io/b1gbus/hyprraum:latest
 ```
