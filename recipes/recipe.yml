@@ -46,7 +46,6 @@ modules:
         - polkit
         - hyprpolkitagent
         - dunst
-        - wl-clipboard
         - gnome-keyring
 
         # screenshot
